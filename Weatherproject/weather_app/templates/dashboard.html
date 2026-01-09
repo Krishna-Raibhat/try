@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">Weather Dashboard - {{ city }}</h3>
+
+<!-- Search & Hour Selection -->
+<form method="GET" class="mb-4 row g-2">
+    <div class="col-md-6">
+        <input type="text" name="city" class="form-control" placeholder="Enter city..." value="{{ city }}">
+    </div>
+    <div class="col-md-4">
+        <select name="hour" class="form-select">
+            <option value="">Select Hour</option>
+            {% for hour in hourly_forecast %}
+                <option value="{{ hour.time }}" {% if selected_hour == hour.time %}selected{% endif %}>
+                    {{ hour.hour_only }} ({{ hour.temp }}°C)
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Show</button>
+    </div>
+</form>
+
+<div class="row">
+    <!-- Daily Max/Min -->
+    <div class="col-md-6">
+        <div class="card p-3 mb-3">
+            <h5>Today</h5>
+            <p>Max: <strong>{{ daily.temperature_2m_max.0 }}°C</strong></p>
+            <p>Min: <strong>{{ daily.temperature_2m_min.0 }}°C</strong></p>
+        </div>
+    </div>
+
+    <!-- Selected Hour Details -->
+    {% if hour_detail %}
+    <div class="col-md-6">
+        <div class="card p-3 mb-3 bg-light">
+            <h5>Details for {{ hour_detail.hour_only }}</h5>
+            <p>Temperature: <strong>{{ hour_detail.temp }}°C</strong></p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Hourly Forecast Chart -->
+<div class="card mt-3 p-3">
+    <h5 class="mb-3">Hourly Temperature (Next 24 Hours)</h5>
+    
+    <!-- Chart -->
+    <canvas id="hourlyChart"></canvas>
+
+    <!-- Horizontal scrollable hourly temperatures -->
+    <div class="overflow-auto mt-3" style="white-space: nowrap;">
+        {% for hour in hourly_forecast %}
+            <div class="d-inline-block text-center me-3 p-2 border rounded bg-light" style="min-width: 70px;">
+                <div><strong>{{ hour.hour_only }}</strong></div>
+                <div>{{ hour.temp }}°C</div>
+                {% if hour.humidity %}
+                <div>💧{{ hour.humidity }}%</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('hourlyChart').getContext('2d');
+const hourlyChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ hourly_labels|safe }},
+        datasets: [{
+            label: 'Temperature °C',
+            data: {{ hourly_temps|safe }},
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

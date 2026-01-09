@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - WeatherApp{% endblock %}
+
+{% block content %}
+<div class="text-center my-5">
+    <h1 class="display-4 fw-bold">Welcome to WeatherApp</h1>
+    <p class="lead">Check real-time weather for any city in the world. Hourly forecasts, daily max/min temperatures, and more.</p>
+    <a href="/dashboard/" class="btn btn-primary btn-lg mt-3">Go to Dashboard</a>
+</div>
+
+<div class="row mt-5 g-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h5>Accurate Forecasts</h5>
+            <p>Get hourly and daily weather updates for your city.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h5>Modern Design</h5>
+            <p>Beautiful, clean UI that works on all devices.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h5>Free & Easy</h5>
+            <p>No signup required to check general weather forecasts.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
